@@ -1,0 +1,378 @@
+/* ChangePage.module.scss */
+
+/* =========
+   Design Tokens
+   ========= */
+$radius-lg: 1rem;
+$radius-md: 0.75rem;
+$radius-sm: 0.5rem;
+
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+$shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+$shadow-lg: 0 18px 36px rgba(0, 0, 0, 0.12);
+
+$transition-fast: 160ms ease;
+$transition-med: 260ms ease;
+
+$gap-xs: 0.5rem;
+$gap-sm: 0.75rem;
+$gap-md: 1rem;
+$gap-lg: 1.25rem;
+$gap-xl: 2rem;
+$max-w: 1100px;
+
+/* Light theme (default) */
+// :root {
+//   --bg: #f7f8fa;
+//   --surface: #ffffff;
+//   --muted-surface: #f4f6f8;
+//   --text: #121417;
+//   --text-muted: #6b7480;
+//   --primary: #3b82f6;
+//   --primary-ink: #0b214f;
+//   --border: #e6e9ee;
+//   --accent: #10b981;
+//   --danger: #ef4444;
+// }
+
+// /* Dark theme support */
+// @media (prefers-color-scheme: dark) {
+//   :root {
+//     --bg: #0d1117;
+//     --surface: #0f1722;
+//     --muted-surface: #0b1320;
+//     --text: #e6edf3;
+//     --text-muted: #9aa6b2;
+//     --primary: #60a5fa;
+//     --primary-ink: #cfe0ff;
+//     --border: #1f2a37;
+//     --accent: #34d399;
+//     --danger: #f87171;
+//   }
+// }
+
+/* =========
+   Base
+   ========= */
+.changePage {
+  min-height: 100dvh;
+  background: radial-gradient(1200px 800px at 20% -10%, rgba(59, 130, 246, 0.08), transparent 60%),
+              radial-gradient(900px 700px at 120% 10%, rgba(16, 185, 129, 0.08), transparent 55%),
+              var(--bg);
+  color: var(--text);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1rem, 2vw, 2rem);
+}
+
+.wrapper {
+  width: 100%;
+  max-width: $max-w;
+}
+
+/* Page header */
+.pageTitle {
+  font-size: clamp(1.6rem, 2.2vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 $gap-md 0;
+  display: flex;
+  align-items: center;
+  gap: $gap-sm;
+
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+    margin-left: $gap-md;
+  }
+}
+
+.subtleNote {
+  color: var(--text-muted);
+  margin-bottom: $gap-xl;
+}
+
+/* =========
+   Sections
+   ========= */
+.section {
+  background: linear-gradient(180deg, var(--surface), var(--muted-surface));
+  border: 1px solid var(--border);
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  padding: clamp(1rem, 2.2vw, 1.5rem);
+  margin-bottom: $gap-xl;
+  transition: transform $transition-med, box-shadow $transition-med, border-color $transition-med;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+    border-color: color-mix(in oklab, var(--border), var(--primary) 12%);
+  }
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $gap-md;
+
+  h2 {
+    font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* =========
+   Forms
+   ========= */
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: $gap-md;
+
+  /* Stack on small screens */
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  grid-column: span 6;
+
+  &.full {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    display: inline-block;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: $gap-xs;
+  }
+
+  .control {
+    display: flex;
+    align-items: center;
+    gap: $gap-sm;
+  }
+
+  input[type="text"],
+  input[type="url"],
+  input[type="email"],
+  input[type="number"],
+  input:not([type]),
+  textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: $radius-md;
+    padding: 0.7rem 0.85rem;
+    outline: none;
+    transition: border-color $transition-fast, box-shadow $transition-fast, background-color $transition-fast;
+    box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.02);
+
+    &:focus-visible {
+      border-color: color-mix(in oklab, var(--primary), var(--border) 20%);
+      box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary), transparent 80%);
+    }
+
+    &:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+  }
+
+  textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+}
+
+/* =========
+   Social Grid (auto)
+   ========= */
+.socialGrid {
+  @extend .formGrid;
+
+  .field {
+    grid-column: span 6;
+  }
+}
+
+/* =========
+   File Input + Image Preview
+   ========= */
+.file {
+  position: relative;
+
+  input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .fileButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: $radius-md;
+    background: linear-gradient(180deg, var(--primary), color-mix(in oklab, var(--primary), black 12%));
+    color: white;
+    font-weight: 600;
+    border: 1px solid color-mix(in oklab, var(--primary), black 20%);
+    box-shadow: $shadow-sm;
+    transition: transform $transition-fast, box-shadow $transition-fast, filter $transition-fast;
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: $shadow-md;
+      filter: brightness(1.02);
+    }
+
+    &:active {
+      transform: translateY(0);
+      box-shadow: $shadow-sm;
+    }
+  }
+}
+
+.preview {
+  display: inline-flex;
+  align-items: center;
+  gap: $gap-sm;
+  margin-top: $gap-sm;
+  padding: $gap-sm;
+  background: var(--muted-surface);
+  border: 1px dashed var(--border);
+  border-radius: $radius-md;
+
+  img {
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: $radius-sm;
+    box-shadow: $shadow-sm;
+  }
+
+  .hint {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+}
+
+/* =========
+   Projects
+   ========= */
+.projectGrid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: $gap-md;
+
+  @media (max-width: 960px) {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  @media (max-width: 640px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.projectCard {
+  grid-column: span 12;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: $radius-lg;
+  padding: $gap-md;
+  box-shadow: $shadow-sm;
+  transition: border-color $transition-med, box-shadow $transition-med, transform $transition-med;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+    border-color: color-mix(in oklab, var(--border), var(--primary) 16%);
+  }
+
+  .projectHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $gap-md;
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 9999px;
+      background: color-mix(in oklab, var(--accent), transparent 85%);
+      color: color-mix(in oklab, var(--accent), black 75%);
+      border: 1px solid color-mix(in oklab, var(--accent), black 80%);
+    }
+  }
+
+  .projectForm {
+    @extend .formGrid;
+  }
+}
+
+/* =========
+   Actions
+   ========= */
+.actions {
+  display: flex;
+  gap: $gap-md;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: $gap-lg;
+
+  .saveBtn {
+    appearance: none;
+    border: 1px solid color-mix(in oklab, var(--primary), black 15%);
+    background: linear-gradient(180deg, var(--primary), color-mix(in oklab, var(--primary), black 14%));
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    padding: 0.8rem 1.1rem;
+    border-radius: $radius-md;
+    box-shadow: $shadow-sm;
+    transition: transform $transition-fast, box-shadow $transition-fast, filter $transition-fast;
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: $shadow-md;
+      filter: brightness(1.03);
+    }
+
+    &:active {
+      transform: translateY(0);
+      box-shadow: $shadow-sm;
+    }
+  }
+
+  .note {
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 0.95rem;
+  }
+}
+
+/* =========
+   Helpers
+   ========= */
+.hr {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: $gap-lg 0;
+}
+
+.kicker {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
