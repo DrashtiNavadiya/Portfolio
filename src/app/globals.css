@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  box-sizing: border-box;
+  font-size: 62.5%; /* 1 rem = 16px */
+  height: 100%;
+  scrollbar-width: none;
+}
+
+*,
+*:before,
+*:after {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+}
+
+body {
+  font-family: "neue-haas-grotesk-display", sans-serif;
+  margin: 0px;
+  overflow-x: hidden; /* Hide scrollbars */
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+html[data-scroll-orientation="horizontal"] {
+  body {
+    width: fit-content;
+  }
+  [data-scroll-container] {
+    display: flex;
+  }
+}
